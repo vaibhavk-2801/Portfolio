@@ -22,8 +22,10 @@ const Hero = () => {
     } else if (isDeleting && displayRole.length > 0) {
       timeout = setTimeout(() => setDisplayRole(current.slice(0, displayRole.length - 1)), 45);
     } else if (isDeleting && displayRole.length === 0) {
-      setIsDeleting(false);
-      setRoleIndex((prev) => (prev + 1) % roles.length);
+      timeout = setTimeout(() => {
+        setIsDeleting(false);
+        setRoleIndex((prev) => (prev + 1) % roles.length);
+      }, 200);
     }
     return () => clearTimeout(timeout);
   }, [displayRole, isDeleting, roleIndex]);

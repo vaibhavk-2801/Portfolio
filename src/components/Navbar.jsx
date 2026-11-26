@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react';
-import gsap from 'gsap';
 
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);

@@ -1,6 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 
+const STARS = Array.from({ length: 80 }, () => ({
+  width: `${Math.random() * 3 + 1}px`,
+  top: `${Math.random() * 100}%`,
+  left: `${Math.random() * 100}%`,
+  animationDelay: `${Math.random() * 3}s`,
+  animationDuration: `${Math.random() * 4 + 2}s`,
+  opacity: Math.random() * 0.7 + 0.1,
+}));
+
 const Loader = ({ onComplete }) => {
   const loaderRef = useRef(null);
   const fillRef = useRef(null);
@@ -32,13 +41,13 @@ const Loader = ({ onComplete }) => {
     <div ref={loaderRef} className="fixed inset-0 z-[99999] flex flex-col items-center justify-center" style={{ background: '#050510' }}>
       {/* Stars background */}
       <div className="absolute inset-0 overflow-hidden">
-        {Array.from({ length: 80 }).map((_, i) => (
+        {STARS.map((star, i) => (
           <div key={i} className="absolute rounded-full bg-white animate-twinkle"
             style={{
-              width: Math.random() * 3 + 1 + 'px', height: Math.random() * 3 + 1 + 'px',
-              top: Math.random() * 100 + '%', left: Math.random() * 100 + '%',
-              animationDelay: Math.random() * 3 + 's', animationDuration: (Math.random() * 4 + 2) + 's',
-              opacity: Math.random() * 0.7 + 0.1,
+              width: star.width, height: star.width,
+              top: star.top, left: star.left,
+              animationDelay: star.animationDelay, animationDuration: star.animationDuration,
+              opacity: star.opacity,
             }}
           />
         ))}
